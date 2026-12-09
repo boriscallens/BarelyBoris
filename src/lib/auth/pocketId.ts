@@ -37,6 +37,9 @@ export default function PocketId({
 		issuer,
 		clientId,
 		checks: ['pkce', 'state'],
+		// Auth.js falls back to https://authjs.dev/img/providers/<id>.svg, which does
+		// not exist for Pocket ID (404) and would be a third-party image anyway.
+		style: { logo: '/pocket-id.svg', bg: '#fff' },
 		// A confidential client authenticates with its secret; a public one sends
 		// only its id and relies on PKCE, so tell Auth.js which to do.
 		...(clientSecret

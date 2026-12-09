@@ -128,23 +128,21 @@
 		{
 			period: '2014-07',
 			name: 'HR Webworx',
-			description: 'Modular HR software for the automation of administrative processes, talent management, and recruitment.',
-			href: 'https://www.sdworx.be/en/hr/hr-software/applications/hr-webworx',
+			description: 'Modular HR software for the automation of administrative processes, talent management, and recruitment. Rebranded as eBlox and now part of the SD Worx Payroll & HR suite.',
+			href: 'https://www.sdworx.be/nl-be/aanmelden/eblox',
 			linkLabel: 'sdworx.be'
 		},
 		{
 			period: '2013-12',
 			name: 'Flex Income Plan',
 			description: 'SD Worx project I was the only developer on after the initial build, covering development and technical support.',
-			href: 'https://www.sdworx.be/en/hr/reward/services/flex-income-plan',
+			href: 'https://www.sdworx.be/nl-be/oplossingen/reward/alternatieve-verloning/cafetariaplan',
 			linkLabel: 'sdworx.be'
 		},
 		{
 			period: '2012',
 			name: 'X-Antwerp',
-			description: 'A quick, simple website for our little project on the side.',
-			href: 'http://www.x-antwerpen.be/',
-			linkLabel: 'x-antwerpen.be'
+			description: 'A quick, simple website for our little project on the side.'
 		}
 	];
 </script>

@@ -41,5 +41,8 @@
   "imports": {
     "#lib": "./src/lib/index.js",
     "#lib/*": "./src/lib/*"
+  },
+  "overrides": {
+    "tar": "^7.5.24"
   }
 }

@@ -11,7 +11,10 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			adapter: adapter(),
+			// Pin the serverless functions to Paris. The default (iad1, US East) means
+			// every OIDC call to Pocket ID leaves from an American IP, which the edge
+			// geo-fence blocks — and a BE audience gets lower latency from cdg1 anyway.
+			adapter: adapter({ regions: ['cdg1'] }),
 
 			csp: {
 				mode: 'auto',

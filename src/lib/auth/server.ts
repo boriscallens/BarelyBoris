@@ -31,7 +31,7 @@ type ParsedCookie = {
 // Only advertise Pocket ID once all three values are present, so a checkout or
 // preview deploy without credentials still builds and runs.
 const pocketId =
-	POCKET_ID_ISSUER && POCKET_ID_CLIENT_ID && POCKET_ID_CLIENT_SECRET
+	POCKET_ID_ISSUER && POCKET_ID_CLIENT_ID
 		? PocketId({
 				issuer: POCKET_ID_ISSUER,
 				clientId: POCKET_ID_CLIENT_ID,

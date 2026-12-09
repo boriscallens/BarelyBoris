@@ -16,7 +16,8 @@ export interface PocketIdProfile extends Record<string, unknown> {
 type PocketIdOptions = {
 	issuer: string;
 	clientId: string;
-	clientSecret: string;
+	/** Absent for a public client: Pocket ID then expects PKCE only. */
+	clientSecret?: string;
 };
 
 /**
@@ -35,8 +36,12 @@ export default function PocketId({
 		type: 'oidc',
 		issuer,
 		clientId,
-		clientSecret,
 		checks: ['pkce', 'state'],
+		// A confidential client authenticates with its secret; a public one sends
+		// only its id and relies on PKCE, so tell Auth.js which to do.
+		...(clientSecret
+			? { clientSecret }
+			: { client: { token_endpoint_auth_method: 'none' as const } }),
 		authorization: { params: { scope: 'openid profile email' } },
 		profile(profile) {
 			return {

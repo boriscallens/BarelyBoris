@@ -1,7 +1,12 @@
 import { Auth } from '@auth/core';
 import type { AuthConfig, Session } from '@auth/core/types';
 import { building, dev } from '$app/env';
-import { AUTH_SECRET, POCKET_ID_CLIENT_ID, POCKET_ID_ISSUER } from '$app/env/private';
+import {
+	AUTH_SECRET,
+	POCKET_ID_CLIENT_ID,
+	POCKET_ID_ISSUER,
+	POCKET_ID_CLIENT_SECRET
+} from '$app/env/private';
 import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
@@ -23,10 +28,19 @@ type ParsedCookie = {
 	sameSite?: 'lax' | 'strict' | 'none';
 };
 
+// Only advertise Pocket ID once all three values are present, so a checkout or
+// preview deploy without credentials still builds and runs.
+const pocketId =
+	POCKET_ID_ISSUER && POCKET_ID_CLIENT_ID && POCKET_ID_CLIENT_SECRET
+		? PocketId({
+				issuer: POCKET_ID_ISSUER,
+				clientId: POCKET_ID_CLIENT_ID,
+				clientSecret: POCKET_ID_CLIENT_SECRET
+			})
+		: undefined;
+
 const providers: AuthConfig['providers'] = [
-	// Only advertise Pocket ID once it is configured, so a checkout without
-	// credentials can still run the dev server.
-	...(POCKET_ID_CLIENT_ID ? [PocketId()] : []),
+	...(pocketId ? [pocketId] : []),
 	...(dev ? [DevCredentials()] : [])
 ];
 

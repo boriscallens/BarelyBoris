@@ -1,5 +1,4 @@
 import type { OIDCConfig, OIDCUserConfig } from '@auth/core/providers';
-import { POCKET_ID_CLIENT_ID, POCKET_ID_CLIENT_SECRET, POCKET_ID_ISSUER } from '$app/env/private';
 
 /** Claims Pocket ID puts in the ID token and userinfo response. */
 export interface PocketIdProfile extends Record<string, unknown> {
@@ -14,20 +13,29 @@ export interface PocketIdProfile extends Record<string, unknown> {
 	groups?: string[];
 }
 
+type PocketIdOptions = {
+	issuer: string;
+	clientId: string;
+	clientSecret: string;
+};
+
 /**
  * Pocket ID is a plain OIDC provider, so it needs no vendor package: Auth.js
  * discovers the endpoints from `${issuer}/.well-known/openid-configuration`.
  */
-export default function PocketId(
-	config: OIDCUserConfig<PocketIdProfile> = {}
-): OIDCConfig<PocketIdProfile> {
+export default function PocketId({
+	issuer,
+	clientId,
+	clientSecret,
+	...config
+}: PocketIdOptions & OIDCUserConfig<PocketIdProfile>): OIDCConfig<PocketIdProfile> {
 	return {
 		id: 'pocket-id',
 		name: 'Pocket ID',
 		type: 'oidc',
-		issuer: POCKET_ID_ISSUER,
-		clientId: POCKET_ID_CLIENT_ID,
-		clientSecret: POCKET_ID_CLIENT_SECRET,
+		issuer,
+		clientId,
+		clientSecret,
 		checks: ['pkce', 'state'],
 		authorization: { params: { scope: 'openid profile email' } },
 		profile(profile) {

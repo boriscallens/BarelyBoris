@@ -1,14 +1,14 @@
 <script lang="ts">
   import "../app.css";
 
-  import { injectSpeedInsights } from "@vercel/speed-insights/sveltekit";
+  import { injectSpeedInsights } from "@vercel/speed-insights";
 
-  import { dev } from "$app/environment";
+  import { dev } from "$app/env";
   import { inject as analyticsConfig } from "@vercel/analytics";
-  import Navigation from "$lib/header/Navigation.svelte";
-  import Profile from "$lib/auth/Profile.svelte";
-  import Logo from "$lib/Logo.svelte";
-  import Footer from "$lib/footer/Footer.svelte";
+  import Navigation from "#lib/header/Navigation.svelte";
+  import Profile from "#lib/auth/Profile.svelte";
+  import Logo from "#lib/Logo.svelte";
+  import Footer from "#lib/footer/Footer.svelte";
 
   let { children } = $props();
 

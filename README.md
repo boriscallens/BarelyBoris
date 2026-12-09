@@ -60,5 +60,7 @@ token, so it only clears the cookie.
 ## Deployment
 
 `@sveltejs/adapter-vercel` builds the serverless function; `vercel.json` keeps
-the `/kajakken` redirect. Set the same environment variables in Vercel before
+the `/kajakken` redirect. Functions are pinned to `cdg1` (Paris): the OIDC calls
+to Pocket ID leave from the function region, and the homelab edge only admits
+BE/IS/FR, so the default `iad1` egress was blocked. Set the same environment variables in Vercel before
 the first deploy.

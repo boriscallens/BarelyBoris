@@ -131,7 +131,9 @@ async function getSession(event: RequestEvent): Promise<Session | null> {
 	// Auth.js refreshes the session cookie on every read; hand the updates to
 	// SvelteKit so it emits a single, correctly merged Set-Cookie header.
 	for (const { name, value, ...options } of parseSetCookie(response.headers.getSetCookie())) {
-		event.cookies.set(name, value, { path: '/', ...options });
+		// Auth.js already serialises its cookie values; SvelteKit would encode them
+		// again, and Auth.js then rejects its own (double-encoded) callback URL.
+		event.cookies.set(name, value, { path: '/', ...options, encode: (v) => v });
 	}
 
 	const data: unknown = await response.json();

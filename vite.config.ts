@@ -13,15 +13,6 @@ export default defineConfig({
 
 			adapter: adapter(),
 
-			prerender: {
-				// `/auth/*` is served by the auth hook, not by a route, so the
-				// prerender crawler 404s on the sign-in links in the header.
-				handleHttpError: ({ path, message }) => {
-					if (path.startsWith('/auth/')) return;
-					throw new Error(message);
-				}
-			},
-
 			csp: {
 				mode: 'auto',
 				directives: {

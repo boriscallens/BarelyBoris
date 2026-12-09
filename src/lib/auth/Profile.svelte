@@ -2,9 +2,10 @@
 	import { page } from '$app/state';
 	import { LogIn, LogOut } from '@lucide/svelte';
 	let signedIn = $derived(page.data.session);
+	let authEnabled = $derived(page.data.authEnabled);
 </script>
 
-<div data-sveltekit-preload-data="false">
+<div data-sveltekit-preload-data="false" hidden={!authEnabled}>
 	{#if !signedIn}
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
 		<a href="/auth/signin" class="btn" aria-label="sign in">

@@ -44,6 +44,11 @@ const providers: AuthConfig['providers'] = [
 	...(dev ? [DevCredentials()] : [])
 ];
 
+// Without a provider (no Pocket ID credentials, production build) the app should
+// still run: no sign-in control and a 404 for the auth endpoints instead of
+// Auth.js failing on an empty provider list.
+const authEnabled = providers.length > 0;
+
 const config: AuthConfig = {
 	basePath: AUTH_PATH,
 	providers,
@@ -60,7 +65,14 @@ const config: AuthConfig = {
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
+	event.locals.authEnabled = building ? false : authEnabled;
+
 	if (building) {
+		event.locals.auth = () => Promise.resolve(null);
+		return resolve(event);
+	}
+
+	if (!authEnabled) {
 		event.locals.auth = () => Promise.resolve(null);
 		return resolve(event);
 	}

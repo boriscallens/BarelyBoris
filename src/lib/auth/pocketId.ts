@@ -1,5 +1,8 @@
 import type { OIDCConfig, OIDCUserConfig } from '@auth/core/providers';
 
+/** Auth.js provider id; also the segment for the direct `/auth/signin/<id>` redirect. */
+export const POCKET_ID_PROVIDER_ID = 'pocket-id';
+
 /** Claims Pocket ID puts in the ID token and userinfo response. */
 export interface PocketIdProfile extends Record<string, unknown> {
 	sub: string;
@@ -31,7 +34,7 @@ export default function PocketId({
 	...config
 }: PocketIdOptions & OIDCUserConfig<PocketIdProfile>): OIDCConfig<PocketIdProfile> {
 	return {
-		id: 'pocket-id',
+		id: POCKET_ID_PROVIDER_ID,
 		name: 'Pocket ID',
 		type: 'oidc',
 		issuer,

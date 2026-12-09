@@ -3,13 +3,16 @@
 	import { LogIn, LogOut } from '@lucide/svelte';
 	let signedIn = $derived(page.data.session);
 	let authEnabled = $derived(page.data.authEnabled);
+	let signInHref = $derived(
+		page.data.authProvider ? `/auth/signin/${page.data.authProvider}` : '/auth/signin'
+	);
 </script>
 
 {#if authEnabled}
 	<div data-sveltekit-preload-data="false">
 		{#if !signedIn}
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
-			<a href="/auth/signin" class="btn" aria-label="sign in">
+			<a href={signInHref} class="btn" aria-label="sign in">
 				<LogIn /><span class="label">sign in</span>
 			</a>
 		{:else}

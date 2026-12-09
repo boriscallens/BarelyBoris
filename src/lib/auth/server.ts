@@ -11,7 +11,7 @@ import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import DevCredentials from './devCredentials.js';
-import PocketId from './pocketId.js';
+import PocketId, { POCKET_ID_PROVIDER_ID } from './pocketId.js';
 
 const AUTH_PATH = '/auth';
 
@@ -66,6 +66,10 @@ const config: AuthConfig = {
 
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.authEnabled = building ? false : authEnabled;
+	// A single real provider can be entered directly at `/auth/signin/<id>`,
+	// skipping Auth.js's provider list; the dev credentials provider needs
+	// that list to reach its form.
+	event.locals.authProvider = building || !pocketId ? null : POCKET_ID_PROVIDER_ID;
 
 	if (building) {
 		event.locals.auth = () => Promise.resolve(null);
@@ -87,6 +91,18 @@ export const handle: Handle = async ({ event, resolve }) => {
 		redirect(303, target, { external: target.startsWith('http') });
 	}
 
+	// Auth.js only turns its provider form POST into an authorization redirect; a
+	// GET of the same URL renders an error. The header control links here instead
+	// of the provider list, so drive that POST internally (CSRF handshake and
+	// all) and hand the browser its redirect.
+	if (
+		pocketId &&
+		event.request.method === 'GET' &&
+		event.url.pathname === `${AUTH_PATH}/signin/${POCKET_ID_PROVIDER_ID}`
+	) {
+		return startSignIn(event, POCKET_ID_PROVIDER_ID);
+	}
+
 	if (event.url.pathname === AUTH_PATH || event.url.pathname.startsWith(`${AUTH_PATH}/`)) {
 		return Auth(event.request, config);
 	}
@@ -94,6 +110,52 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.auth = () => getSession(event);
 	return resolve(event);
 };
+
+/**
+ * Starts the OAuth redirect for `providerId` from a plain GET. Auth.js expects a
+ * CSRF-protected form POST from its sign-in page; obtain a token from its own
+ * endpoint, post it back with the caller's cookies, and return the redirect.
+ */
+async function startSignIn(event: RequestEvent, providerId: string): Promise<Response> {
+	const origin = event.url.origin;
+	const callerCookie = event.request.headers.get('cookie') ?? '';
+
+	const csrfResponse = await Auth(
+		new Request(new URL(`${AUTH_PATH}/csrf`, origin), { headers: { cookie: callerCookie } }),
+		config
+	);
+	const csrfCookies = parseSetCookie(csrfResponse.headers.getSetCookie());
+	const { csrfToken } = (await csrfResponse.json()) as { csrfToken: string };
+
+	// Auth.js serialises its cookie values; forward them verbatim so the POST
+	// validates the token it just issued.
+	const jar = new Map<string, string>();
+	for (const part of callerCookie.split(';')) {
+		const separator = part.indexOf('=');
+		if (separator > 0) jar.set(part.slice(0, separator).trim(), part.slice(separator + 1).trim());
+	}
+	for (const { name, value } of csrfCookies) jar.set(name, value);
+
+	const response = await Auth(
+		new Request(new URL(`${AUTH_PATH}/signin/${providerId}`, origin), {
+			method: 'POST',
+			headers: {
+				cookie: [...jar].map(([name, value]) => `${name}=${value}`).join('; '),
+				'content-type': 'application/x-www-form-urlencoded'
+			},
+			body: new URLSearchParams({ csrfToken })
+		}),
+		config
+	);
+
+	for (const { name, value, ...options } of parseSetCookie(response.headers.getSetCookie())) {
+		event.cookies.set(name, value, { path: '/', ...options, encode: (v) => v });
+	}
+
+	const location = response.headers.get('location');
+	if (!location) return response;
+	return new Response(null, { status: 302, headers: { location } });
+}
 
 /** Reads the stored ID token without exposing it in the session payload. */
 async function readIdToken(event: RequestEvent): Promise<string | undefined> {

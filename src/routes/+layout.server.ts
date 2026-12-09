@@ -2,5 +2,6 @@ import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals }) => ({
 	session: await locals.auth(),
-	authEnabled: locals.authEnabled
+	authEnabled: locals.authEnabled,
+	authProvider: locals.authProvider
 });

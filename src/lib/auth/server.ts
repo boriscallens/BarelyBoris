@@ -148,13 +148,18 @@ async function startSignIn(event: RequestEvent, providerId: string): Promise<Res
 		config
 	);
 
-	for (const { name, value, ...options } of parseSetCookie(response.headers.getSetCookie())) {
+	for (const { name, value, ...options } of [
+		...csrfCookies,
+		...parseSetCookie(response.headers.getSetCookie())
+	]) {
 		event.cookies.set(name, value, { path: '/', ...options, encode: (v) => v });
 	}
 
 	const location = response.headers.get('location');
 	if (!location) return response;
-	return new Response(null, { status: 302, headers: { location } });
+	// Cookies set above are only flushed for a thrown redirect, not a returned
+	// Response.
+	redirect(302, location, { external: location.startsWith('http') });
 }
 
 /** Reads the stored ID token without exposing it in the session payload. */

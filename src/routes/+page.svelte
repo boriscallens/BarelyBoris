@@ -1,6 +1,6 @@
 <svelte:head>
 	<title>Barely Boris</title>
-	<meta name="description" content="The place where Boris puts his projects and experiments"/>
+	<meta name="description" content="The place where Boris puts his projects and experiments" />
 </svelte:head>
 
 <section>
@@ -8,18 +8,20 @@
 	<h2>Boris</h2>
 
 	<div class="tagline">Admittedly, only barely so.</div>
-	<div class="description">I wanted a place to store my projects and experiments. This is that place</div>
+	<div class="description">
+		I wanted a place to store my projects and experiments. This is that place
+	</div>
 </section>
 
 <style>
-	section{
+	section {
 		height: 100%;
 		display: grid;
 		grid-template-columns: min-content auto;
 		grid-template-areas:
-			"barely boris"
-			"barely tagline"
-			"barely description";
+			'barely boris'
+			'barely tagline'
+			'barely description';
 		align-content: center;
 	}
 	h1 {
@@ -44,11 +46,11 @@
 		font-family: 'Inconsolata', monospace;
 		align-self: end;
 	}
-	.tagline{
+	.tagline {
 		grid-area: tagline;
 		font-size: var(--font-size-fluid-2);
 	}
-	.description{
+	.description {
 		grid-area: description;
 		font-size: var(--font-size-fluid-1);
 	}

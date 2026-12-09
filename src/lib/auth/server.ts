@@ -1,29 +1,64 @@
 import { Auth } from '@auth/core';
 import type { AuthConfig, Session } from '@auth/core/types';
 import { building, dev } from '$app/env';
-import { AUTH_SECRET, AUTH_TRUST_HOST } from '$app/env/private';
-import type { Handle } from '@sveltejs/kit/hooks';
+import { AUTH_SECRET, POCKET_ID_CLIENT_ID, POCKET_ID_ISSUER } from '$app/env/private';
+import { redirect } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
-import { parse as parseSetCookie } from 'set-cookie-parser';
-import BarelyAuth0 from './BarelyAuth0.js';
-import FakeProvider from './FakeCredentials.js';
+import type { Handle } from '@sveltejs/kit/hooks';
+import DevCredentials from './devCredentials.js';
+import PocketId from './pocketId.js';
 
 const AUTH_PATH = '/auth';
 
-// Auth.js is framework agnostic; this wires its core into SvelteKit's handle hook
-// and locals, replacing @auth/sveltekit (which still imports the removed `base`
-// from $app/paths and breaks the build on SvelteKit 3).
+/** The parts of a Set-Cookie header SvelteKit's cookie API understands. */
+type ParsedCookie = {
+	name: string;
+	value: string;
+	path?: string;
+	expires?: Date;
+	maxAge?: number;
+	domain?: string;
+	secure?: boolean;
+	httpOnly?: boolean;
+	sameSite?: 'lax' | 'strict' | 'none';
+};
+
+const providers: AuthConfig['providers'] = [
+	// Only advertise Pocket ID once it is configured, so a checkout without
+	// credentials can still run the dev server.
+	...(POCKET_ID_CLIENT_ID ? [PocketId()] : []),
+	...(dev ? [DevCredentials()] : [])
+];
+
 const config: AuthConfig = {
 	basePath: AUTH_PATH,
-	providers: dev ? [BarelyAuth0(), FakeProvider()] : [BarelyAuth0()],
+	providers,
 	secret: AUTH_SECRET,
-	trustHost: dev || AUTH_TRUST_HOST === 'true'
+	trustHost: true,
+	callbacks: {
+		jwt({ token, account }) {
+			// Pocket ID needs the ID token back as `id_token_hint` to end its own
+			// session, so keep it inside the encrypted session cookie.
+			if (account?.id_token) token.id_token = account.id_token;
+			return token;
+		}
+	}
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
 	if (building) {
-		event.locals.auth = async () => null;
+		event.locals.auth = () => Promise.resolve(null);
 		return resolve(event);
+	}
+
+	if (event.request.method === 'POST' && event.url.pathname === `${AUTH_PATH}/signout`) {
+		const idToken = await readIdToken(event);
+		const response = await Auth(event.request, config);
+		for (const { name, value, ...options } of parseSetCookie(response.headers.getSetCookie())) {
+			event.cookies.set(name, value, { path: '/', ...options });
+		}
+		const target = endSessionUrl(event.url.origin, idToken);
+		redirect(303, target, { external: target.startsWith('http') });
 	}
 
 	if (event.url.pathname === AUTH_PATH || event.url.pathname.startsWith(`${AUTH_PATH}/`)) {
@@ -33,6 +68,32 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.auth = () => getSession(event);
 	return resolve(event);
 };
+
+/** Reads the stored ID token without exposing it in the session payload. */
+async function readIdToken(event: RequestEvent): Promise<string | undefined> {
+	let hint: string | undefined;
+	const url = new URL(`${AUTH_PATH}/session`, event.url.origin);
+	await Auth(new Request(url, { headers: { cookie: event.request.headers.get('cookie') ?? '' } }), {
+		...config,
+		callbacks: {
+			...config.callbacks,
+			jwt({ token }) {
+				if (typeof token.id_token === 'string') hint = token.id_token;
+				return token;
+			}
+		}
+	});
+	return hint;
+}
+
+/** RP-initiated logout; falls back to the local session only when there is no ID token. */
+function endSessionUrl(origin: string, idToken: string | undefined): string {
+	if (!idToken || !POCKET_ID_ISSUER) return '/';
+	const url = new URL('/api/oidc/end-session', POCKET_ID_ISSUER);
+	url.searchParams.set('id_token_hint', idToken);
+	url.searchParams.set('post_logout_redirect_uri', `${origin}/`);
+	return url.toString();
+}
 
 async function getSession(event: RequestEvent): Promise<Session | null> {
 	const url = new URL(`${AUTH_PATH}/session`, event.url.origin);
@@ -44,13 +105,60 @@ async function getSession(event: RequestEvent): Promise<Session | null> {
 	// Auth.js refreshes the session cookie on every read; hand the updates to
 	// SvelteKit so it emits a single, correctly merged Set-Cookie header.
 	for (const { name, value, ...options } of parseSetCookie(response.headers.getSetCookie())) {
-		event.cookies.set(name, value, {
-			path: '/',
-			...options,
-			sameSite: options.sameSite as boolean | 'lax' | 'strict' | 'none' | undefined
-		});
+		event.cookies.set(name, value, { path: '/', ...options });
 	}
 
-	const data = await response.json();
-	return data && Object.keys(data).length ? (data as Session) : null;
+	const data: unknown = await response.json();
+	if (!data || typeof data !== 'object' || !Object.keys(data).length) return null;
+	return data as Session;
+}
+
+/**
+ * Minimal Set-Cookie parser. `Headers.getSetCookie()` already splits the cookies,
+ * so only the `name=value` pair and the attributes each cookie carries need reading.
+ */
+export function parseSetCookie(headers: string[]): ParsedCookie[] {
+	return headers.map((header) => {
+		const [pair, ...attributes] = header.split(';');
+		const separator = pair.indexOf('=');
+		const rawValue = pair.slice(separator + 1).trim();
+		const cookie: ParsedCookie = {
+			name: pair.slice(0, separator).trim(),
+			value: rawValue.startsWith('"') && rawValue.endsWith('"') ? rawValue.slice(1, -1) : rawValue
+		};
+
+		for (const attribute of attributes) {
+			const [rawKey, ...rest] = attribute.split('=');
+			const key = rawKey.trim().toLowerCase();
+			const value = rest.join('=').trim();
+
+			switch (key) {
+				case 'path':
+					cookie.path = value;
+					break;
+				case 'domain':
+					cookie.domain = value;
+					break;
+				case 'expires':
+					cookie.expires = new Date(value);
+					break;
+				case 'max-age':
+					cookie.maxAge = Number(value);
+					break;
+				case 'secure':
+					cookie.secure = true;
+					break;
+				case 'httponly':
+					cookie.httpOnly = true;
+					break;
+				case 'samesite': {
+					const mode = value.toLowerCase();
+					if (mode === 'lax' || mode === 'strict' || mode === 'none') cookie.sameSite = mode;
+					break;
+				}
+			}
+		}
+
+		return cookie;
+	});
 }

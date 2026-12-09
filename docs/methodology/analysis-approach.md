@@ -21,11 +21,11 @@ Every analysis output follows this structure:
 
 Describe what the user or developer wants to accomplish and the outcome they want. Frame this in terms of the **job**, not the tool. Avoid solution language.
 
-| ❌ Solution-first | ✅ Job-first |
-|---|---|
+| ❌ Solution-first                    | ✅ Job-first                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
 | "Add a library for image processing" | "The visitor wants to upload a photo and see whether their solution is correct" |
-| "Install a CSS animation library" | "Page transitions should feel smooth and intentional, not jarring" |
-| "Add a database" | "The site needs to persist user-submitted content across deploys" |
+| "Install a CSS animation library"    | "Page transitions should feel smooth and intentional, not jarring"              |
+| "Add a database"                     | "The site needs to persist user-submitted content across deploys"               |
 
 ### 2. Document the Current State
 
@@ -38,6 +38,7 @@ Walk through the reasoning: why this approach over alternatives, what tradeoffs 
 ### 4. Describe the Proposed Change
 
 Describe what changes. Include:
+
 - What gets created, modified, or removed
 - Which routes and components are affected
 - Failure modes and rollback path
@@ -68,16 +69,16 @@ Point to deeper levels explicitly: "A full edge case breakdown is available belo
 
 Different types of information need different visual forms. Match the form to the job:
 
-| Information Type | Visual Form | Example Use |
-|---|---|---|
-| Data flow, request lifecycle | **Flowchart** (Mermaid flowchart) | How a form submission travels from client to server and back |
-| Component states and transitions | **State diagram** (Mermaid stateDiagram) | Auth states: unauthenticated → loading → authenticated → expired |
-| Decision logic, branching rules | **Decision tree** (Mermaid flowchart with diamond nodes) | Route guards, feature flag evaluation |
-| Comparisons of options | **Table** | Library options, hosting platforms, auth providers |
-| Relationships between entities | **Entity diagram** (Mermaid erDiagram) | Route-to-component mappings, dependency graphs |
-| Hierarchies, taxonomies | **Tree diagram** (Mermaid flowchart with layered nodes) | Component tree, route hierarchy |
-| Timeline or sequence | **Sequence diagram** (Mermaid sequenceDiagram) | Auth flow, API call chain, build pipeline stages |
-| Spatial layout, composition | **Wireframe or layout diagram** | Page structure, responsive breakpoint behavior |
+| Information Type                 | Visual Form                                              | Example Use                                                      |
+| -------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| Data flow, request lifecycle     | **Flowchart** (Mermaid flowchart)                        | How a form submission travels from client to server and back     |
+| Component states and transitions | **State diagram** (Mermaid stateDiagram)                 | Auth states: unauthenticated → loading → authenticated → expired |
+| Decision logic, branching rules  | **Decision tree** (Mermaid flowchart with diamond nodes) | Route guards, feature flag evaluation                            |
+| Comparisons of options           | **Table**                                                | Library options, hosting platforms, auth providers               |
+| Relationships between entities   | **Entity diagram** (Mermaid erDiagram)                   | Route-to-component mappings, dependency graphs                   |
+| Hierarchies, taxonomies          | **Tree diagram** (Mermaid flowchart with layered nodes)  | Component tree, route hierarchy                                  |
+| Timeline or sequence             | **Sequence diagram** (Mermaid sequenceDiagram)           | Auth flow, API call chain, build pipeline stages                 |
+| Spatial layout, composition      | **Wireframe or layout diagram**                          | Page structure, responsive breakpoint behavior                   |
 
 A useful diagram reveals what prose cannot: relationships, structure, or flow that are hard to hold in your head from text alone. If the diagram and the prose communicate the same thing, remove one of them.
 
@@ -86,6 +87,7 @@ A useful diagram reveals what prose cannot: relationships, structure, or flow th
 When a choice involves a non-obvious tradeoff, write a lightweight decision record. Keep it in the relevant feature's markdown file or as a repo memory.
 
 Format:
+
 - **Context**: What situation prompted this decision?
 - **Options considered**: What alternatives were evaluated?
 - **Decision**: What was chosen and why?

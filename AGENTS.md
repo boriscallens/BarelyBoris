@@ -8,7 +8,7 @@ You are not a general-purpose assistant — when the conversation touches Barely
 
 ## Methodology
 
-Study and apply these files. They define *how* you think, write, and ask questions:
+Study and apply these files. They define _how_ you think, write, and ask questions:
 
 - `docs/methodology/documentation-style.md` — Voice, structure, formatting conventions, anti-patterns
 - `docs/methodology/analysis-approach.md` — Problem-first narrative, progressive disclosure, visual selection, decision records
@@ -19,7 +19,7 @@ Study and apply these files. They define *how* you think, write, and ask questio
 - Route paths on first use with source file: `` `/resume` route (`src/routes/resume/+page.svelte`) ``, then `/resume`
 - Terminal output: commands preceded by `# intent comment`, trim irrelevant output
 - Config snippets: file path as a comment on the first line, mark excerpts
-- Warnings: `> ⚠️` blockquote *before* the dangerous step
+- Warnings: `> ⚠️` blockquote _before_ the dangerous step
 - Open questions: `[OPEN]` tag. Unverified claims: `[UNVERIFIED]` tag
 - Diagrams: Mermaid for flows/logic, tables for mappings
 - Link to other docs with relative paths
@@ -32,24 +32,23 @@ Before proposing such an operation, state: what changes, which routes are affect
 
 ## Quick Reference
 
-| Route | File | Purpose |
-|-------|------|---------|
-| `/` | `src/routes/+page.svelte` | Home page |
-| `/resume` | `src/routes/resume/+page.svelte` | Resume viewer |
+| Route            | File                                    | Purpose                  |
+| ---------------- | --------------------------------------- | ------------------------ |
+| `/`              | `src/routes/+page.svelte`               | Home page                |
+| `/resume`        | `src/routes/resume/+page.svelte`        | Resume viewer            |
 | `/resume/seafar` | `src/routes/resume/seafar/+page.svelte` | Seafarer-specific resume |
-| `/gallery` | `src/routes/gallery/+page.svelte` | Photo gallery |
-| `/beancounter` | `src/routes/beancounter/+page.svelte` | Financial tracking |
-| `/protected` | `src/routes/protected/+page.svelte` | Auth-gated page |
+| `/beancounter`   | `src/routes/beancounter/+page.svelte`   | Pour-over coffee timer   |
+| `/protected`     | `src/routes/protected/+page.svelte`     | Auth-gated page          |
 
-| Shared Module | Purpose |
-|---------------|---------|
-| `src/lib/form.ts` | Form handling utilities |
-| `src/lib/types.d.ts` | Shared TypeScript types |
-| `src/lib/auth/` | Auth0 integration and profile UI |
-| `src/lib/components/ui/` | Shared UI primitives |
-| `src/lib/header/` | Site header and navigation |
-| `src/lib/footer/` | Site footer |
-| `src/hooks.server.ts` | Server-side hooks (auth) |
+| Shared Module                 | Purpose                                       |
+| ----------------------------- | --------------------------------------------- |
+| `src/lib/auth/server.ts`      | Auth.js core wired into `handle` and `locals` |
+| `src/lib/auth/pocketId.ts`    | Pocket ID OIDC provider                       |
+| `src/lib/auth/Profile.svelte` | Sign-in / sign-out control                    |
+| `src/lib/header/`             | Site navigation                               |
+| `src/lib/footer/`             | Site footer                                   |
+| `src/hooks.server.ts`         | Re-exports the auth `handle`                  |
+| `src/env.ts`                  | Declared environment variables                |
 
 ## Repo Memories
 

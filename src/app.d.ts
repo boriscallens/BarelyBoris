@@ -1,10 +1,19 @@
-// See https://svelte.dev/docs/kit/types#app
+// See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
-declare namespace App {
-	interface Locals {
-		auth: () => Promise<import('@auth/core/types').Session | null>;
+import type { Session } from '@auth/core/types';
+
+declare global {
+	namespace App {
+		interface Locals {
+			auth: () => Promise<Session | null>;
+		}
+		interface PageData {
+			session: Session | null;
+		}
+		// interface Error {}
+		// interface PageState {}
+		// interface Platform {}
 	}
-	// interface PageData {}
-	// interface Error {}
-	// interface Platform {}
 }
+
+export {};

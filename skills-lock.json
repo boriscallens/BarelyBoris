@@ -1,0 +1,33 @@
+{
+	"skills": {
+		"chrome-extensions": {
+			"commit": "583b65a74d801452949eee62242c1e432b804b1e",
+			"computedHash": "802ef1e0135ebd69e0eec533914754ba8ed0f080af86e55400de6e7fb22e6bae",
+			"skillPath": "skills/chrome-extensions/SKILL.md",
+			"source": "GoogleChrome/modern-web-guidance",
+			"sourceType": "github"
+		},
+		"modern-web-guidance": {
+			"commit": "583b65a74d801452949eee62242c1e432b804b1e",
+			"computedHash": "43dcfbde51ea1f9a77ba9bc5ff3ab80bd7326fcc3a2551e0a06b8e99643f0fbd",
+			"skillPath": "skills/modern-web-guidance/SKILL.md",
+			"source": "GoogleChrome/modern-web-guidance",
+			"sourceType": "github"
+		},
+		"svelte-code-writer": {
+			"commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+			"computedHash": "8eccb2e23091d482aeaca1c95db6c5aa34d055ac2d0c9797efbbecbe5a8e4fd0",
+			"skillPath": "tools/skills/svelte-code-writer/SKILL.md",
+			"source": "sveltejs/ai-tools",
+			"sourceType": "github"
+		},
+		"svelte-core-bestpractices": {
+			"commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+			"computedHash": "32070b91f54f92dba3f6e1739d82bf944c14e7a4a75cfe609a59bf1117c34338",
+			"skillPath": "tools/skills/svelte-core-bestpractices/SKILL.md",
+			"source": "sveltejs/ai-tools",
+			"sourceType": "github"
+		}
+	},
+	"version": 2
+}

@@ -9,3 +9,7 @@ node_modules
 .vercel
 .output
 /package-lock.json
+
+# Claude Code skill symlinks point at .agents/skills with absolute local paths;
+# the canonical skill packs are committed under .agents/
+.claude

@@ -1,0 +1,12 @@
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# installed agent skills and their lockfile
+.agents
+.claude
+skills-lock.json
+
+# exported artifacts, not source
+visualcv
+shots

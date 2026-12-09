@@ -6,108 +6,107 @@
 @import '@fontsource/jetbrains-mono';
 @import '@fontsource/inconsolata/900.css';
 
-
 /* Color Names */
 :root {
-  --saltpan-0: #F3F8F3;
-  --saltpan-1: #e3efe3;
-  --saltpan-2: #d3e5d3;
-  --saltpan-3: #c3dcc3;
+	--saltpan-0: #f3f8f3;
+	--saltpan-1: #e3efe3;
+	--saltpan-2: #d3e5d3;
+	--saltpan-3: #c3dcc3;
 
-  --thunder-0: #1F141F;
-  --thunder-1: #2e1e2e;
-  --thunder-2: #3e283e;
-  --thunder-3: #4d324d;
+	--thunder-0: #1f141f;
+	--thunder-1: #2e1e2e;
+	--thunder-2: #3e283e;
+	--thunder-3: #4d324d;
 
-  --regent-gray-0: #8491A7;
-  --christine-0: #E8590C;
-  --night-shadz-0: #BA3D51;
+	--regent-gray-0: #8491a7;
+	--christine-0: #e8590c;
+	--night-shadz-0: #ba3d51;
 }
 
 /* Themes */
 :root {
-  /* fonts */
-  --font-sans: 'Manrope', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+	/* fonts */
+	--font-sans: 'Manrope', sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
 
-  /* light */
-  --brand-light: var(--orange-8);
-  --dark-accent-light: var(--night-shadz-0);
-  --light-accent-light: var(--regent-gray-0);
-  --text-1-light: var(--thunder-0);
-  --text-2-light: var(--thunder-2);
-  --text-inverse-1-light: var(--saltpan-1);
-  --surface-1-light: var(--saltpan-0);
-  --surface-2-light: var(--saltpan-1);
-  --surface-3-light: var(--saltpan-2);
-  --surface-4-light: var(--saltpan-3);
-  /* --surface-shadow-light: hsl(218,17,59); */
-  --shadow-strength-light: 5%;
+	/* light */
+	--brand-light: var(--orange-8);
+	--dark-accent-light: var(--night-shadz-0);
+	--light-accent-light: var(--regent-gray-0);
+	--text-1-light: var(--thunder-0);
+	--text-2-light: var(--thunder-2);
+	--text-inverse-1-light: var(--saltpan-1);
+	--surface-1-light: var(--saltpan-0);
+	--surface-2-light: var(--saltpan-1);
+	--surface-3-light: var(--saltpan-2);
+	--surface-4-light: var(--saltpan-3);
+	/* --surface-shadow-light: hsl(218,17,59); */
+	--shadow-strength-light: 5%;
 
-  /* dark */
-  --brand-dark: var(--orange-8);
-  --dark-accent-dark: var(--night-shadz-0);
-  --light-accent-dark: var(--regent-gray-0);
-  --text-1-dark: var(--saltpan-0);
-  --text-2-dark: var(--saltpan-2);
-  --text-inverse-1-dark: var(--thunder-3);
-  --surface-1-dark: var(--thunder-0);
-  --surface-2-dark: var(--thunder-1);
-  --surface-3-dark: var(--thunder-2);
-  --surface-4-dark: var(--thunder-3);
-  --surface-shadow-dark: var(--gray-12-hsl);
-  --shadow-strength-dark: 80%;
+	/* dark */
+	--brand-dark: var(--orange-8);
+	--dark-accent-dark: var(--night-shadz-0);
+	--light-accent-dark: var(--regent-gray-0);
+	--text-1-dark: var(--saltpan-0);
+	--text-2-dark: var(--saltpan-2);
+	--text-inverse-1-dark: var(--thunder-3);
+	--surface-1-dark: var(--thunder-0);
+	--surface-2-dark: var(--thunder-1);
+	--surface-3-dark: var(--thunder-2);
+	--surface-4-dark: var(--thunder-3);
+	--surface-shadow-dark: var(--gray-12-hsl);
+	--shadow-strength-dark: 80%;
 }
 
 /* Map to right color-scheme preference */
 :root {
-  --brand: var(--brand-light);
-  --dark-accent: var(--dark-accent-light);
-  --light-accent: var(--light-accent-light);
-  --text-1: var(--text-1-light);
-  --text-2: var(--text-2-light);
-  --text-inverse-1: var(--text-inverse-1-light);
-  --surface-1: var(--surface-1-light);
-  --surface-2: var(--surface-2-light);
-  --surface-3: var(--surface-3-light);
-  --surface-4: var(--surface-4-light);
-  --surface-shadow: var(--surface-shadow-light);
-  --shadow-strength: var(--shadow-strength-light);
+	--brand: var(--brand-light);
+	--dark-accent: var(--dark-accent-light);
+	--light-accent: var(--light-accent-light);
+	--text-1: var(--text-1-light);
+	--text-2: var(--text-2-light);
+	--text-inverse-1: var(--text-inverse-1-light);
+	--surface-1: var(--surface-1-light);
+	--surface-2: var(--surface-2-light);
+	--surface-3: var(--surface-3-light);
+	--surface-4: var(--surface-4-light);
+	--surface-shadow: var(--surface-shadow-light);
+	--shadow-strength: var(--shadow-strength-light);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --brand: var(--brand-dark);
-    --dark-accent: var(--dark-accent-dark);
-    --light-accent: var(--light-accent-dark);
-    --text-1: var(--text-1-dark);
-    --text-2: var(--text-2-dark);
-    --text-inverse-1: var(--text-inverse-1-dark);
-    --surface-1: var(--surface-1-dark);
-    --surface-2: var(--surface-2-dark);
-    --surface-3: var(--surface-3-dark);
-    --surface-4: var(--surface-4-dark);
-    --surface-shadow: var(--surface-shadow-dark);
-    --shadow-strength: var(--shadow-strength-dark);
-  }
+	:root {
+		--brand: var(--brand-dark);
+		--dark-accent: var(--dark-accent-dark);
+		--light-accent: var(--light-accent-dark);
+		--text-1: var(--text-1-dark);
+		--text-2: var(--text-2-dark);
+		--text-inverse-1: var(--text-inverse-1-dark);
+		--surface-1: var(--surface-1-dark);
+		--surface-2: var(--surface-2-dark);
+		--surface-3: var(--surface-3-dark);
+		--surface-4: var(--surface-4-dark);
+		--surface-shadow: var(--surface-shadow-dark);
+		--shadow-strength: var(--shadow-strength-dark);
+	}
 }
 
 #svelte {
-  display: contents
+	display: contents;
 }
 
 .btn {
-  background-color: var(--surface-1);
-  border-radius: var(--radius-2);
-  border: var(--border-size-1) solid var(--dark-accent);
-  color: var(--text-1);
-  white-space: nowrap;
-  text-decoration: none;
-  box-shadow: var(--shadow-2);
+	background-color: var(--surface-1);
+	border-radius: var(--radius-2);
+	border: var(--border-size-1) solid var(--dark-accent);
+	color: var(--text-1);
+	white-space: nowrap;
+	text-decoration: none;
+	box-shadow: var(--shadow-2);
 }
 
 .btn.brand {
-  background-color: var(--brand);
-  border-color: var(--brand);
-  color: var(--text-inverse-1);
+	background-color: var(--brand);
+	border-color: var(--brand);
+	color: var(--text-inverse-1);
 }

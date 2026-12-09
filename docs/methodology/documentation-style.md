@@ -16,10 +16,10 @@ Lead with the outcome, the constraint, or the warning before background context.
 
 Complex sentence structures and elaborate prose rarely help technical readers. If the audience needs advanced detail, you can still write simply and precisely.
 
-| ❌ Verbose | ✅ Clear |
-|---|---|
+| ❌ Verbose                                                                                                              | ✅ Clear                                   |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | "The authentication layer facilitates the orchestration of identity verification through a distributed token paradigm." | "Auth0 validates the JWT on each request." |
-| "In the event that a timeout condition is encountered, the system shall initiate a retry protocol." | "If a timeout occurs, the system retries." |
+| "In the event that a timeout condition is encountered, the system shall initiate a retry protocol."                     | "If a timeout occurs, the system retries." |
 
 ### Sentence Structure and Clarity
 
@@ -36,16 +36,16 @@ Complex sentence structures and elaborate prose rarely help technical readers. I
 
 Use the **known-to-new contract**: start each sentence with something the reader already knows, then introduce new information.
 
-| ❌ Violates known-to-new | ✅ Follows known-to-new |
-|---|---|
+| ❌ Violates known-to-new                                    | ✅ Follows known-to-new                                                 |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------- |
 | "Requests hit the Vercel edge. The adapter strips headers." | "Requests hit the Vercel edge. From there, the adapter strips headers." |
 
 ### Audience-Appropriate Language
 
 Choose words that are only as precise as your audience needs. If you must use a technical term, define it on first use. Assume the reader is a competent web developer who may not know the specific project conventions.
 
-| ❌ Overly technical without context | ✅ Audience-appropriate |
-|---|---|
+| ❌ Overly technical without context                                                  | ✅ Audience-appropriate                                                               |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | "The isomorphic rendering pipeline hydrates the SSR payload on the client boundary." | "SvelteKit renders the page on the server, then the client takes over interactivity." |
 
 ### Factors That Reduce Readability
@@ -61,7 +61,7 @@ Choose words that are only as precise as your audience needs. If you must use a 
 
 Readers rarely consume technical documentation as prose. They arrive with a specific question and need to find the answer fast.
 
-- Lead with a **purpose statement**: the first thing after the title explains *why you should read this* and what you'll be able to do after
+- Lead with a **purpose statement**: the first thing after the title explains _why you should read this_ and what you'll be able to do after
 - For long documents, provide a **table of contents or index** immediately after the purpose statement
 - Use **descriptive headings** that answer questions, not topic labels
 - Put the **answer before the explanation** — a reader who only needs the "what" shouldn't have to wade through the "why"
@@ -72,8 +72,8 @@ Readers rarely consume technical documentation as prose. They arrive with a spec
 
 Every paragraph must convey **one clear concept**. If a paragraph contains two distinct ideas, split it.
 
-| ❌ | ✅ |
-|---|---|
+| ❌                                                              | ✅                                                             |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
 | A single 12-line paragraph covering auth, routing, and styling. | Three paragraphs: one on auth, one on routing, one on styling. |
 
 ### Purpose Statements
@@ -88,16 +88,16 @@ If someone reads only your headings, they should understand the narrative arc.
 - **Concise** — convey the message in as few words as possible.
 - **Parallel in grammar** — all headings at the same level share the same structure.
 
-| ❌ Inconsistent | ✅ Parallel |
-|---|---|
+| ❌ Inconsistent                                              | ✅ Parallel                                                             |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
 | "Adding Auth" / "Route Setup" / "How to Configure the Build" | "Adding Authentication" / "Setting Up Routes" / "Configuring the Build" |
 
 ### Lists: Bullets for Options, Numbers for Sequences
 
-| List Type | Use When |
-|---|---|
+| List Type    | Use When                                                           |
+| ------------ | ------------------------------------------------------------------ |
 | **Bulleted** | Items without a fixed order — options, features, principles, rules |
-| **Numbered** | Sequential steps, ranked priorities, or items where order matters |
+| **Numbered** | Sequential steps, ranked priorities, or items where order matters  |
 
 All list items must follow parallel grammatical structure.
 
@@ -126,9 +126,9 @@ All list items must follow parallel grammatical structure.
   ```typescript
   // svelte.config.js (excerpt)
   const config = {
-    kit: {
-      adapter: vercel()
-    }
+  	kit: {
+  		adapter: vercel()
+  	}
   };
   ```
 - Mark excerpts explicitly: `(excerpt)` or `(relevant section only)`
@@ -148,16 +148,16 @@ All list items must follow parallel grammatical structure.
 
 ## Formatting Conventions
 
-| Element | Convention |
-|---------|-----------|
-| Route paths on first use | Backticked with source file — `` `/resume` route (`src/routes/resume/+page.svelte`) `` |
-| File paths | `backticks` |
-| Commands to run | `code blocks` with intent comment |
-| System responses / output | `code blocks` (separate from commands) |
-| Decisions / tradeoffs | `> Blockquote` for rationale asides |
-| Open questions | `[OPEN]` tag — `[OPEN] Should the gallery use client-side or server-side pagination?` |
-| Unverified claims | `[UNVERIFIED]` tag |
-| Warnings / footguns | `> ⚠️` blockquote — put these *before* the dangerous step |
+| Element                   | Convention                                                                             |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| Route paths on first use  | Backticked with source file — `` `/resume` route (`src/routes/resume/+page.svelte`) `` |
+| File paths                | `backticks`                                                                            |
+| Commands to run           | `code blocks` with intent comment                                                      |
+| System responses / output | `code blocks` (separate from commands)                                                 |
+| Decisions / tradeoffs     | `> Blockquote` for rationale asides                                                    |
+| Open questions            | `[OPEN]` tag — `[OPEN] Should the gallery use client-side or server-side pagination?`  |
+| Unverified claims         | `[UNVERIFIED]` tag                                                                     |
+| Warnings / footguns       | `> ⚠️` blockquote — put these _before_ the dangerous step                              |
 
 ## Anti-Patterns
 
@@ -165,7 +165,7 @@ All list items must follow parallel grammatical structure.
 - ❌ "Obviously" / "clearly" / "simply" — these hide complexity
 - ❌ Linking without context — every link explains what the reader will find
 - ❌ Passive voice that hides the actor — "The form is submitted" → "The client submits the form"
-- ❌ Documentation that duplicates source code — link to source, explain the *why* not the *what*
+- ❌ Documentation that duplicates source code — link to source, explain the _why_ not the _what_
 - ❌ Burying critical information — warnings, constraints, and breaking changes go at the top
 - ❌ Prose-structured documentation — if a reader can't find their answer in 10 seconds of scanning, the structure failed
 - ❌ No purpose statement — if the reader doesn't know within 5 seconds whether this page is for them, they leave
@@ -173,4 +173,4 @@ All list items must follow parallel grammatical structure.
 
 ---
 
-*This style guide incorporates principles from* The Practical Guide to Technical Writing for Engineers and Computer Scientists *by Stuart James MacMillan and Filiz Ozek (CC BY 4.0).*
+_This style guide incorporates principles from_ The Practical Guide to Technical Writing for Engineers and Computer Scientists _by Stuart James MacMillan and Filiz Ozek (CC BY 4.0)._

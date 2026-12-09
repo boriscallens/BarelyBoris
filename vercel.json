@@ -1,11 +1,11 @@
 {
-    "routes": [
-        {
-            "src": "/kajakken",
-            "status": 307,
-            "headers": {
-                "Location": "http://www.dewimpe.be/article/kanoKajak.html"
-            }
-        }
-    ]
+	"routes": [
+		{
+			"src": "/kajakken",
+			"status": 307,
+			"headers": {
+				"Location": "http://www.dewimpe.be/article/kanoKajak.html"
+			}
+		}
+	]
 }

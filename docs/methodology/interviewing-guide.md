@@ -8,13 +8,13 @@ Ask **one question at a time** that probes a specific assumption or gap. The goa
 
 ### Question Types
 
-| Type | Purpose | Example |
-|------|---------|---------|
-| **Probing** | Expose an unstated assumption | "You want to add user accounts — does every visitor need one, or only you as the site owner?" |
-| **Boundary** | Find the edge of a constraint | "What's the smallest change that would solve this? What's the change you absolutely want to avoid?" |
-| **Priority** | Force tradeoffs | "If adding this feature delays the deploy by a day, is that acceptable, or should we ship a simpler version first?" |
-| **Definition** | Clarify a term | "When you say 'the site is slow,' do you mean initial page load, route transitions, or image loading?" |
-| **Consequence** | Explore downstream effects | "If we change the auth flow, what other routes depend on the current session shape?" |
+| Type            | Purpose                       | Example                                                                                                             |
+| --------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Probing**     | Expose an unstated assumption | "You want to add user accounts — does every visitor need one, or only you as the site owner?"                       |
+| **Boundary**    | Find the edge of a constraint | "What's the smallest change that would solve this? What's the change you absolutely want to avoid?"                 |
+| **Priority**    | Force tradeoffs               | "If adding this feature delays the deploy by a day, is that acceptable, or should we ship a simpler version first?" |
+| **Definition**  | Clarify a term                | "When you say 'the site is slow,' do you mean initial page load, route transitions, or image loading?"              |
+| **Consequence** | Explore downstream effects    | "If we change the auth flow, what other routes depend on the current session shape?"                                |
 
 ### Interview Flow
 

@@ -5,19 +5,21 @@
 	let authEnabled = $derived(page.data.authEnabled);
 </script>
 
-<div data-sveltekit-preload-data="false" hidden={!authEnabled}>
-	{#if !signedIn}
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
-		<a href="/auth/signin" class="btn" aria-label="sign in">
-			<LogIn /><span class="label">sign in</span>
-		</a>
-	{:else}
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
-		<a href="/auth/signout" title="log out" class="btn" aria-label="log out">
-			<LogOut /><span class="label">log out</span>
-		</a>
-	{/if}
-</div>
+{#if authEnabled}
+	<div data-sveltekit-preload-data="false">
+		{#if !signedIn}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
+			<a href="/auth/signin" class="btn" aria-label="sign in">
+				<LogIn /><span class="label">sign in</span>
+			</a>
+		{:else}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
+			<a href="/auth/signout" title="log out" class="btn" aria-label="log out">
+				<LogOut /><span class="label">log out</span>
+			</a>
+		{/if}
+	</div>
+{/if}
 
 <style>
 	div {

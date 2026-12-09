@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+
+	let authEnabled = $derived(page.data.authEnabled);
 </script>
 
 {#if page.data.session}
@@ -9,7 +11,11 @@
 {:else}
 	<h1>Access Denied</h1>
 	<p>
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
-		<a href="/auth/signin"> You must be signed in to view this page </a>
+		{#if authEnabled}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- /auth/* is served by the auth hook -->
+			<a href="/auth/signin"> You must be signed in to view this page </a>
+		{:else}
+			You must be signed in to view this page.
+		{/if}
 	</p>
 {/if}
